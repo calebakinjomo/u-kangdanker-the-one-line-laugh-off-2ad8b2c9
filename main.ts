@@ -6,6 +6,10 @@ const entry =
   "My bank texted 'unusual activity detected'. It was me buying vegetables.";
 
 // Gate: the entry must be a single line of 1–200 characters.
+if (entry.includes("\n") || entry.trim() !== entry) {
+  console.error("entry must be a single line with no leading/trailing whitespace");
+  process.exit(1);
+}
 if (entry.length < 1 || entry.length > 200) {
   console.error(`entry length ${entry.length} is outside the 1–200 gate`);
   process.exit(1);
